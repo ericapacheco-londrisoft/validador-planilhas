@@ -1,8 +1,10 @@
-# Publica uma nova versão: ao enviar uma tag "v1.2.3", gera o .exe no Windows e cria a Release.
+# Publica uma nova versão: gera o .exe no Windows e cria a Release (e a tag) com a versão do package.json.
+# Dispara de dois jeitos: botão "Run workflow" na aba Actions, ou enviando uma tag "v1.2.3".
 # O programa instalado nos computadores consulta a última Release e mostra o botão "Atualizar".
 name: Gerar versão
 
 on:
+  workflow_dispatch:
   push:
     tags: ['v*']
 
@@ -23,11 +25,12 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
-      - name: Conferir se a tag bate com a versão do package.json
+      - name: Versão (package.json)
         shell: bash
         run: |
           VERSAO=$(node -p "require('./package.json').version")
-          if [ "v$VERSAO" != "$GITHUB_REF_NAME" ]; then
+          echo "TAG=v$VERSAO" >> "$GITHUB_ENV"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "v$VERSAO" != "$GITHUB_REF_NAME" ]; then
             echo "A tag $GITHUB_REF_NAME não bate com a versão $VERSAO do package.json"; exit 1
           fi
 
@@ -46,5 +49,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" release/*-portatil.exe \
-            --title "Versão ${GITHUB_REF_NAME#v}" --generate-notes
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" release/*-portatil.exe --clobber
+          else
+            gh release create "$TAG" release/*-portatil.exe --target "$GITHUB_SHA" \
+              --title "Versão ${TAG#v}" --generate-notes
+          fi

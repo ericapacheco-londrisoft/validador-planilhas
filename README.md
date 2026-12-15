@@ -141,14 +141,12 @@ O repositório consultado fica em `package.json` → `atualizacao.repositorio`. 
 ## Publicar uma nova versão
 
 1. Faça as alterações e mude `"version"` no `package.json` (ex.: `1.5.1`).
-2. Faça o commit e crie a tag com o mesmo número:
-
-       git commit -am "Versão 1.5.1"
-       git tag v1.5.1
-       git push origin main --tags
-
-3. O GitHub Actions (`.github/workflows/versao.yml`) roda os testes, gera o .exe no Windows e cria a Release.
-   Em poucos minutos, quem abrir o programa vê o botão de atualizar.
+2. Faça o commit e envie para o GitHub (`git commit -am "Versão 1.5.1"` e `git push`).
+3. No GitHub, aba **Actions** → **Gerar versão** → **Run workflow**. (Ou envie uma tag com o mesmo número:
+   `git tag v1.5.1` e `git push origin v1.5.1`.)
+4. O GitHub Actions (`.github/workflows/versao.yml`) roda os testes, gera o .exe no Windows e cria a Release
+   `v1.5.1`. Em poucos minutos, quem abrir o programa vê o botão de atualizar.
+   Se a versão do `package.json` já tiver Release, o .exe dela é substituído (não cria versão nova).
 
 ## Desenvolvimento
 
