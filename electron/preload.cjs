@@ -1,0 +1,25 @@
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+
+contextBridge.exposeInMainWorld('app', {
+  obterConfig: () => ipcRenderer.invoke('config:obter'),
+  salvarConfig: (cfg) => ipcRenderer.invoke('config:salvar', cfg),
+  testarChave: (chave) => ipcRenderer.invoke('config:testar', chave),
+  analisar: (lote) => ipcRenderer.invoke('ia:analisar', lote),
+  resumir: (itens) => ipcRenderer.invoke('ia:resumir', itens),
+  analisarProdutos: (lote) => ipcRenderer.invoke('ia:analisarProdutos', lote),
+  pedido: (dados) => ipcRenderer.invoke('ia:pedido', dados),
+  pedidoAlvo: (dados) => ipcRenderer.invoke('ia:pedidoAlvo', dados),
+  regravarArquivo: (dados) => ipcRenderer.invoke('arquivo:regravar', dados),
+  versao: () => ipcRenderer.invoke('app:versao'),
+  verificarAtualizacao: () => ipcRenderer.invoke('atualizacao:verificar'),
+  baixarAtualizacao: () => ipcRenderer.invoke('atualizacao:baixar'),
+  abrirAtualizacao: () => ipcRenderer.invoke('atualizacao:abrir'),
+  mostrarAtualizacao: () => ipcRenderer.invoke('atualizacao:mostrar'),
+  aoProgressoAtualizacao: (fn) => ipcRenderer.on('atualizacao:progresso', (_e, pct) => fn(pct)),
+  escolherArquivo: (filtro) => ipcRenderer.invoke('arquivo:escolher', filtro),
+  lerArquivoSolto: (file) => ipcRenderer.invoke('arquivo:ler', webUtils.getPathForFile(file)),
+  salvarArquivo: (dados) => ipcRenderer.invoke('arquivo:salvar', dados),
+  abrirArquivo: (caminho) => ipcRenderer.invoke('arquivo:abrir', caminho),
+  mostrarNaPasta: (caminho) => ipcRenderer.invoke('arquivo:mostrar', caminho),
+  abrirSiteChave: () => ipcRenderer.invoke('link:abrir', 'https://console.groq.com/keys'),
+});

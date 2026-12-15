@@ -1,0 +1,50 @@
+# Publica uma nova versão: ao enviar uma tag "v1.2.3", gera o .exe no Windows e cria a Release.
+# O programa instalado nos computadores consulta a última Release e mostra o botão "Atualizar".
+name: Gerar versão
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Conferir se a tag bate com a versão do package.json
+        shell: bash
+        run: |
+          VERSAO=$(node -p "require('./package.json').version")
+          if [ "v$VERSAO" != "$GITHUB_REF_NAME" ]; then
+            echo "A tag $GITHUB_REF_NAME não bate com a versão $VERSAO do package.json"; exit 1
+          fi
+
+      - name: Testes
+        run: |
+          node test/produtos.mjs
+          node test/pedido.mjs
+
+      - name: Gerar o .exe
+        run: |
+          npx vite build
+          npx electron-builder --win portable --x64 --publish never
+
+      - name: Criar a Release com o .exe
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/*-portatil.exe \
+            --title "Versão ${GITHUB_REF_NAME#v}" --generate-notes

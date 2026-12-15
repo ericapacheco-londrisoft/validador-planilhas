@@ -1,0 +1,53 @@
+{
+  "name": "validador-planilhas",
+  "version": "1.5.0",
+  "type": "module",
+  "description": "Valida e corrige as planilhas de importação de clientes e produtos e confere o relatório exportado do sistema.",
+  "scripts": {
+    "dev": "vite build && electron .",
+    "build": "vite build",
+    "testar": "node test/testar.mjs",
+    "exe": "vite build && electron-builder --win portable --x64"
+  },
+  "author": "Equipe",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "vite": "^8.4.4",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "private": true,
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "br.local.validador-planilhas",
+    "productName": "Validador de Planilhas",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Validador-de-Planilhas-Instalador-${version}.exe",
+      "shortcutName": "Validador de Planilhas"
+    },
+    "portable": {
+      "artifactName": "Validador-de-Planilhas-${version}-portatil.exe"
+    }
+  },
+  "atualizacao": {
+    "repositorio": "ericapacheco-londrisoft/validador-planilhas"
+  }
+}

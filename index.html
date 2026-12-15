@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validador de Planilhas</title>
+  <link rel="stylesheet" href="./src/estilo.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <div class="topo-linha">
+        <h1>Validador de Planilhas</h1>
+        <span id="status-ia" class="chip neutro"></span>
+      </div>
+      <nav class="abas" role="tablist">
+        <button class="aba ativa" data-aba="clientes" role="tab">Clientes</button>
+        <button class="aba" data-aba="produtos" role="tab">Produtos</button>
+        <button class="aba" data-aba="conferir" role="tab">Conferir importação</button>
+        <button class="aba" data-aba="config" role="tab">Configurações</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- CORRIGIR CLIENTES / PRODUTOS -->
+    <section id="aba-clientes" class="painel painel-correcao" data-tipo="clientes">
+      <div class="upload" data-upload tabindex="0" role="button">
+        <strong>Arraste a planilha de clientes aqui</strong>
+        <span>ou clique para escolher (.xlsx)</span>
+      </div>
+      <p class="ajuda centro">O programa corrige tudo sozinho, salva a planilha corrigida na mesma pasta e mostra o que mudou.</p>
+
+      <div class="progresso" data-progresso hidden><span class="girando"></span><span data-progresso-texto></span></div>
+
+      <div data-resultado hidden>
+        <div class="resumo" data-resumo></div>
+        <section class="bloco salvo">
+          <div>
+            <h2>Planilha corrigida</h2>
+            <p class="caminho" data-caminho></p>
+            <p class="ajuda" data-caminho-relatorio></p>
+          </div>
+          <div class="botoes">
+            <button class="botao-principal" data-abrir>Abrir planilha</button>
+            <button class="botao" data-mostrar>Mostrar na pasta</button>
+          </div>
+        </section>
+        <section class="bloco" data-bloco-atencao>
+          <h2>Confira</h2>
+          <p class="ajuda">Itens que foram resolvidos com alguma perda, ou que o programa não consegue resolver sozinho.</p>
+          <div data-lista-atencao></div>
+        </section>
+        <section class="bloco pedido" data-bloco-pedido>
+          <h2>Pedir alteração</h2>
+          <p class="ajuda">Escreva o que mudar, como falaria com uma pessoa. A IA vê as linhas inteiras e a lista "Confira";
+            você vê o antes e depois e escolhe o que aplicar. Exemplos: <i>"O CNPJ da EMPRESA EXEMPLO LTDA é 11.222.333/0001-81"</i> ·
+            <i>"Na linha 143 o número é 855 e o complemento HANGAR DUX"</i> · <i>"Troque AVENIDA por AV em todos os endereços"</i>.</p>
+          <textarea data-pedido-texto rows="3" maxlength="4000" placeholder="O que você quer alterar?"></textarea>
+          <div class="botoes"><button class="botao-principal" data-pedido-enviar>Enviar pedido</button></div>
+          <div data-pedido-saida></div>
+        </section>
+        <section class="bloco">
+          <h2>O que foi alterado</h2>
+          <div data-lista-alteracoes></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="aba-produtos" class="painel painel-correcao" data-tipo="produtos" hidden>
+      <div class="upload" data-upload tabindex="0" role="button">
+        <strong>Arraste a planilha de produtos aqui</strong>
+        <span>ou clique para escolher (.xlsx)</span>
+      </div>
+      <p class="ajuda centro">Valida pelas regras da tabela de produtos (tamanho dos campos, números, NCM, CEST, códigos), corrige o que der e mostra o que mudou.</p>
+
+      <div class="progresso" data-progresso hidden><span class="girando"></span><span data-progresso-texto></span></div>
+
+      <div data-resultado hidden>
+        <div class="resumo" data-resumo></div>
+        <section class="bloco salvo">
+          <div>
+            <h2>Planilha corrigida</h2>
+            <p class="caminho" data-caminho></p>
+            <p class="ajuda" data-caminho-relatorio></p>
+          </div>
+          <div class="botoes">
+            <button class="botao-principal" data-abrir>Abrir planilha</button>
+            <button class="botao" data-mostrar>Mostrar na pasta</button>
+          </div>
+        </section>
+        <section class="bloco" data-bloco-atencao>
+          <h2>Confira</h2>
+          <p class="ajuda">Itens que foram resolvidos com alguma perda, ou que o programa não consegue resolver sozinho.</p>
+          <div data-lista-atencao></div>
+        </section>
+        <section class="bloco pedido" data-bloco-pedido>
+          <h2>Pedir alteração</h2>
+          <p class="ajuda">Escreva o que mudar, como falaria com uma pessoa. A IA vê as linhas inteiras e a lista "Confira";
+            você vê o antes e depois e escolhe o que aplicar. Exemplos: <i>"O código de barras do OLEO DE SOJA é 7891234567895"</i> ·
+            <i>"O SABAO EM PO 2KG passa a ter o código 000017"</i> · <i>"Coloque a unidade CX em todos os produtos com CAIXA no nome"</i>.</p>
+          <textarea data-pedido-texto rows="3" maxlength="4000" placeholder="O que você quer alterar?"></textarea>
+          <div class="botoes"><button class="botao-principal" data-pedido-enviar>Enviar pedido</button></div>
+          <div data-pedido-saida></div>
+        </section>
+        <section class="bloco">
+          <h2>O que foi alterado</h2>
+          <div data-lista-alteracoes></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- CONFERIR -->
+    <section id="aba-conferir" class="painel" hidden>
+      <p class="ajuda">Depois de importar, exporte no sistema o relatório <b>Relação de Clientes – Completo</b> (.xls)
+        e compare com a planilha que você importou.</p>
+      <div class="duplo">
+        <div class="upload pequeno" id="upload-enviada" tabindex="0" role="button">
+          <strong>Planilha importada (.xlsx)</strong><span>arraste ou clique</span>
+        </div>
+        <div class="upload pequeno" id="upload-relatorio" tabindex="0" role="button">
+          <strong>Relatório exportado do sistema (.xls)</strong><span>arraste ou clique</span>
+        </div>
+      </div>
+      <div id="resultado-conferir" hidden></div>
+    </section>
+
+    <!-- CONFIGURAÇÕES -->
+    <section id="aba-config" class="painel" hidden>
+      <section class="bloco">
+        <h2>Revisão por IA (Groq)</h2>
+        <p class="ajuda">Depois das regras fixas, a IA revisa cada linha como uma pessoa atenta faria: resume textos acima do limite,
+          separa o número que está dentro do endereço, corrige palavras grudadas e campos trocados.
+          Cada correção é conferida pelo programa antes de entrar; as duvidosas só aparecem como sugestão na aba "Conferir".</p>
+        <p class="ajuda"><b>O que é enviado ao Groq:</b> na revisão automática, nome e endereço (clientes) ou nome, descrição, unidade e
+          localização (produtos). Nos <b>pedidos de alteração</b> e nas <b>instruções fixas</b>, as linhas inteiras (inclusive CPF/CNPJ e preços).</p>
+        <label class="campo">Chave de API do Groq
+          <div class="campo-edicao">
+            <input id="cfg-chave" type="password" autocomplete="off" spellcheck="false" placeholder="Cole aqui a chave (começa com gsk_…)" />
+            <button class="botao" id="cfg-testar">Testar</button>
+          </div>
+        </label>
+        <p class="ajuda"><span id="cfg-estado-chave"></span> ·
+          <button class="link" id="cfg-obter">Criar uma chave no site do Groq</button></p>
+        <label class="check"><input type="checkbox" id="cfg-usar" /> Usar a IA para revisar as linhas (clientes e produtos)</label>
+        <label class="campo">Modelo
+          <input id="cfg-modelo" type="text" spellcheck="false" />
+        </label>
+        <p class="ajuda">Se o modelo deixar de existir, o programa escolhe sozinho outro disponível.</p>
+        <h2 style="margin-top:1.25rem">Instruções fixas</h2>
+        <p class="ajuda">Regras da empresa que a IA aplica em toda planilha, depois das correções automáticas
+          (uma por linha). Cada alteração passa pelas mesmas travas e aparece em "O que foi alterado".</p>
+        <label class="campo">Clientes
+          <textarea id="cfg-instr-clientes" rows="4" maxlength="4000" placeholder="Ex.: Use AV em vez de AVENIDA e R em vez de RUA no Endereço."></textarea>
+        </label>
+        <label class="campo">Produtos
+          <textarea id="cfg-instr-produtos" rows="4" maxlength="4000" placeholder="Ex.: Unidade CAIXA ou CXA deve ficar CX. Nome sempre em maiúsculas."></textarea>
+        </label>
+        <div class="botoes"><button class="botao-principal" id="cfg-salvar">Salvar</button>
+          <button class="botao" id="cfg-remover">Remover chave</button></div>
+        <p id="cfg-msg" class="ajuda"></p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span id="versao"></span>
+    <span id="atualizacao" hidden></span>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
